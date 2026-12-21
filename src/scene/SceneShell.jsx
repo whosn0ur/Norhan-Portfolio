@@ -76,7 +76,7 @@ export default function SceneShell({ spots, render, intro, hint, className = '',
               onFocus: () => setHover(s.id),
               onBlur: () => setHover(null),
             }
-            const label = (
+            const label = s.noTag ? <span className="sr">{s.name}</span> : (
               <span className="tag btn">
                 {s.icon && <span className="ico" aria-hidden="true">{s.icon}</span>}
                 <b>{s.name}</b>

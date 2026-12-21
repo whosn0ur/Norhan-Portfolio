@@ -165,3 +165,4 @@
 /* small wide screens (phones on their side, small tablets): drop the number badges so buttons don't collide */
 @container (max-width: 1000px) { .tag.btn small { display: none; } }
 .screen .sql { max-width: 100%; text-overflow: clip; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

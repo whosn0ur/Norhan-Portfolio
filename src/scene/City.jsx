@@ -218,7 +218,9 @@ export default function City() {
 
   const spots = [
     // the billboard: her intro, and the way into Projects
-    { id: 'projects', name: 'Projects', value: '8', wide: L.wide.billboard, tall: L.tall.billboard },
+    { id: 'projects', name: 'Projects', value: '8', to: '/projects', wide: L.wide.billboard, tall: L.tall.billboard },
+    // the tower under the billboard (with the PROJECTS sign) opens Projects too
+    { id: 'tower', name: 'Projects', to: '/projects', noTag: true, wide: L.wide.b.projects, tall: L.tall.b.projects },
     ...buttons.map((b) => ({
       ...b,
       to: b.id === 'cv' ? undefined : `/${b.id}`,

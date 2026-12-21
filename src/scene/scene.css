@@ -1,0 +1,167 @@
+/* Data City. The stage keeps the scene's shape; the sky paints past its edges. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  height: clamp(460px, min(56.25vw, calc(100svh - var(--bar))), 1200px);
+  transition: background .4s;
+}
+.hero:not(.tall) { padding-top: clamp(28px, 4vw, 44px); }
+.hero.tall { height: min(162.5vw, max(480px, calc(100svh - var(--bar)))); }
+.stage {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  left: 50%;
+  translate: -50% 0;
+  container-type: size;
+  --u: 1cqw;
+}
+.tall .stage { aspect-ratio: 800 / 1300; --u: 2cqw; }
+.room { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* buildings lift when their button is pointed at */
+.obj { }
+.obj.up .win { fill: #ffc93c; }
+
+/* windows: lit at night, glassy in the day */
+.win { fill: #44464c; transition: fill .3s; }
+.win.on { fill: #ffc93c; animation: flick 6s infinite; }
+.obj.up .win { fill: #ffc93c; }
+.day .win, [data-theme='light'] .head-art .win { fill: #6e7076; }
+.day .win.on, [data-theme='light'] .head-art .win.on { fill: #d9dadc; animation: none; }
+.day .obj.up .win { fill: #ffc93c; }
+.day .beam { display: none; }
+@keyframes flick { 0%, 88%, 100% { opacity: 1; } 90% { opacity: .35; } 92% { opacity: 1; } }
+
+/* little animations */
+.paper { }
+.smoke { animation: smoke 2.4s ease-out infinite; opacity: 0; }
+.blink { transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-in-out infinite; }
+.wave { animation: wave 2s ease-out infinite; opacity: 0; }
+.twinkle { animation: twinkle 3s ease-in-out infinite; }
+.spin { animation: spin 24s linear infinite; }
+.car { animation: drive 9s linear infinite; cursor: pointer; pointer-events: auto; }
+.car.back { animation-name: driveback; animation-duration: 11s; }
+.tall .car { animation-name: drivet; }
+.cloud { animation: cloud 40s linear infinite; }
+.tall .cloud { animation-name: cloudt; animation-duration: 30s; }
+@keyframes print { 0%, 100% { transform: translateY(-14px); } 50% { transform: translateY(4px); } }
+@keyframes smoke { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes wave { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes twinkle { 50% { opacity: .25; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes drive { from { transform: translateX(-300px); } to { transform: translateX(1900px); } }
+@keyframes driveback { from { transform: translateX(1900px); } to { transform: translateX(-300px); } }
+@keyframes drivet { from { transform: translateX(-200px); } to { transform: translateX(1000px); } }
+@keyframes cloud { from { transform: translateX(-500px); } to { transform: translateX(1900px); } }
+@keyframes cloudt { from { transform: translateX(-400px); } to { transform: translateX(1100px); } }
+
+/* her intro on the billboard */
+.screen {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .62em;
+  padding: 0 1.7em;
+  border-radius: 6px;
+  color: #fafaf7;
+  font-size: calc(var(--u) * .9);
+  line-height: 1.35;
+  overflow: hidden;
+  transition: opacity .2s;
+}
+.screen > * { flex: none; }
+.screen .sql { font: 500 .82em 'JetBrains Mono', monospace; color: #9a9ca2; white-space: nowrap; overflow: hidden; }
+.screen .sql span { color: #ffc93c; }
+.caret { display: inline-block; width: .5em; height: 1em; background: #ffc93c; vertical-align: -.15em; margin-left: .15em; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.who { display: flex; align-items: center; gap: .8em; }
+.mono-badge { flex: none; width: 3.2em; height: 3.2em; border-radius: .8em; background: #ffc93c; color: #111113; display: grid; place-items: center; font: 700 1.1em 'JetBrains Mono', monospace; }
+.screen h1 { font-size: 2.25em; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.screen .role { color: #ffc93c; font-weight: 600; font-size: 1.1em; margin-top: .25em; }
+.screen .line { color: #d9dadc; font-size: .95em; }
+.screen .line span { color: #9a9ca2; }
+.screen .row { gap: .6em; }
+.screen .pill { padding: .55em 1.1em; font-size: .92em; white-space: nowrap; }
+.screen .pill.line { box-shadow: inset 0 0 0 2px #fafaf7; color: #fafaf7; }
+.tall .screen { font-size: clamp(10px, 2.9cqw, 16px); gap: .5em; padding: 0 1.2em; }
+.tall .screen .line span { display: none; }
+.tall .screen .sql { font-size: .75em; }
+
+/* hint */
+.hint {
+  position: absolute; left: 1.6%; top: 3%; z-index: 1;
+  font: 600 max(12px, calc(var(--u) * .95)) 'Sora', sans-serif;
+  color: #111113; background: #ffc93c; border: 2px solid #111113; border-radius: 99px;
+  padding: .35em 1em; pointer-events: none;
+}
+.hint::before { content: '👆 '; }
+
+/* the clickable area over each building */
+.hot { position: absolute; display: block; background: none; border: 0; padding: 0; border-radius: 18px; text-decoration: none; cursor: pointer; color: inherit; }
+
+/* the button above each building */
+.tag.btn {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 14px));
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .32em .4em .32em .95em;
+  font-size: max(12px, calc(var(--u) * 1.02));
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #111113;
+  background: #fafaf7;
+  border: 2px solid #111113;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.tag.btn b { font-weight: 700; }
+.tag.btn small { font: 700 .82em 'JetBrains Mono', monospace; background: #ffc93c; border: 1.5px solid #111113; border-radius: 99px; padding: .08em .5em; }
+.tag.btn i { font-style: normal; font-weight: 700; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: #111113; color: #ffc93c; font-size: .9em; transition: transform .15s; }
+.tag.btn .ico { font-size: 1.1em; line-height: 1; }
+.tag.btn:not(:has(i)) { padding-right: .95em; }
+/* pin pointing down at the building */
+.tag.btn::after { content: ''; position: absolute; left: calc(50% + var(--pin, 0px)); bottom: -11px; transform: translateX(-50%); border: 8px solid transparent; border-top-color: #111113; border-bottom: 0; }
+.hot:hover .tag.btn, .hot:focus-visible .tag.btn { background: #ffc93c; }
+.hot:hover .tag.btn small, .hot:focus-visible .tag.btn small { background: #fafaf7; }
+.hot:active .tag.btn { background: #e6b22f; }
+/* the arrow nudges now and then, so it reads as a button */
+@keyframes nudge { 0%, 80%, 100% { translate: 0; } 88% { translate: 3px; } 94% { translate: 0; } }
+
+/* buttons that hang below (the sun / moon) */
+.tag-bottom .tag.btn { top: auto; bottom: 0; transform: translate(-50%, calc(100% + 14px)); }
+.tag-bottom .tag.btn::after { bottom: auto; top: -11px; border: 8px solid transparent; border-bottom-color: #111113; border-top: 0; }
+.tall .tag.btn small { display: none; }
+@media (max-width: 360px) { .tall .tag.btn { font-size: 11px; gap: .35em; padding: .3em .3em .3em .8em; } .hint { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .paper, .smoke, .blink, .wave, .twinkle, .spin, .car, .cloud, .caret, .win.on, .tag.btn i { animation: none; }
+  .obj { transition: none; }
+}
+
+/* billboard: just her name, title and CV, centred and big */
+.screen { align-items: center; text-align: center; gap: 1em; }
+.screen h1 { font-size: 3.1em; }
+.screen .role { font-size: 1.35em; }
+.screen .mono-badge { width: 3.8em; height: 3.8em; font-size: 1.3em; }
+.screen .pill { font-size: 1.1em; padding: .6em 1.4em; }
+.tall .screen h1 { font-size: 2.5em; }
+.tall .screen h1 { font-size: min(2.5em, 7cqw); }
+.tall .screen .mono-badge { width: 3em; height: 3em; font-size: 1.1em; }
+/* never let the billboard text get too small to read */
+.screen .role { font-size: max(12px, 1.35em); }
+.screen .pill { font-size: max(13px, 1.1em); }
+.screen .sql { font-size: max(9px, .82em); }
+.screen { padding: 0 .9em; }
+/* small wide screens (phones on their side, small tablets): drop the number badges so buttons don't collide */
+@container (max-width: 1000px) { .tag.btn small { display: none; } }
+.screen .sql { max-width: 100%; text-overflow: clip; }

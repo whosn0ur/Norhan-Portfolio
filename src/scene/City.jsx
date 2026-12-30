@@ -1,6 +1,6 @@
 import SceneShell, { Lift } from './SceneShell'
 import { profile } from '../data'
-import { calm } from './hooks'
+import { calm, useTall } from './hooks'
 import { useTheme } from '../theme'
 import { sfx } from '../sound'
 
@@ -14,14 +14,14 @@ const L = {
     ground: 770,
     billboard: [480, 70, 520, 330],
     b: {
-      about: [40, 520, 190, 250],
-      education: [250, 380, 220, 390],
+      about: [20, 520, 175, 250],
+      education: [210, 380, 200, 390],
       projects: [560, 430, 360, 340],
       skills: [1020, 160, 170, 610],
       experience: [1210, 380, 180, 390],
       cv: [1405, 610, 90, 160],
       contact: [1505, 450, 85, 320],
-      recommendations: [0, 0, 190, 220], // page header picture only
+      recommendations: [428, 590, 116, 180],
     },
     sky: [1330, 80],
     grid: [152, 306, 461, 615],
@@ -38,6 +38,7 @@ const L = {
       cv: [200, 1090, 90, 130],
       experience: [470, 1030, 150, 190],
       contact: [690, 1110, 100, 110],
+      recommendations: [335, 1080, 110, 140],
     },
     sky: [690, 535],
     grid: [700, 860, 1020],
@@ -54,6 +55,7 @@ export const buttons = [
   { id: 'skills', name: 'Skills', value: '66' },
   { id: 'experience', name: 'Experience', value: '4' },
   { id: 'cv', name: 'My CV', value: 'PDF' },
+  { id: 'recommendations', name: 'Recommendations', value: '3' },
   { id: 'contact', name: 'Contact' },
 ]
 
@@ -100,16 +102,19 @@ export function Building({ id, box: [x, y, w, h], tall }) {
       {door}
     </>
   )
-  if (id === 'projects') return (
+  if (id === 'projects') {
+    const sign = y + h - (tall ? 234 : 64)
+    return (
     <>
       <rect x={x} y={y} width={w} height={h} {...body} />
       <rect x={x - 8} y={y - 10} width={w + 16} height="18" rx="4" fill={ink} />
       <Windows x={x} y={y + 30} w={w} h={h - 80} seed={3} />
-      <rect x={x + w / 2 - 70} y={y + h - 64} width="140" height="26" rx="6" fill={yellow} stroke={ink} strokeWidth="4" />
-      <text x={x + w / 2} y={y + h - 45} textAnchor="middle" fontFamily={mono} fontWeight="700" fontSize="14" fill={ink}>PROJECTS · 10</text>
+      <rect x={x + w / 2 - 70} y={sign} width="140" height="26" rx="6" fill={yellow} stroke={ink} strokeWidth="4" />
+      <text x={x + w / 2} y={sign + 19} textAnchor="middle" fontFamily={mono} fontWeight="700" fontSize="14" fill={ink}>PROJECTS · 10</text>
       {door}
     </>
-  )
+    )
+  }
   if (id === 'skills') return (
     <>
       <path d={`M${x + w / 2} ${y - 70} V${y}`} stroke={ink} strokeWidth="6" />
@@ -162,11 +167,13 @@ export function Building({ id, box: [x, y, w, h], tall }) {
   )
   if (id === 'recommendations') return (
     <>
-      <path d={`M${x - 8} ${y + 50} L${x + w / 2} ${y} L${x + w + 8} ${y + 50}Z`} fill={silver} stroke={ink} strokeWidth="5" strokeLinejoin="round" />
-      <path d={`M${x + w / 2} ${y + 40} l-14 -13 a8 8 0 0 1 14 -8 a8 8 0 0 1 14 8z`} fill={yellow} stroke={ink} strokeWidth="3" />
-      <rect x={x} y={y + 50} width={w} height={h - 50} {...body} />
-      <rect x={x + 24} y={y + 72} width={w - 48} height="66" rx="6" fill={white} stroke={ink} strokeWidth="4" />
-      <text x={x + w / 2} y={y + 120} textAnchor="middle" fontFamily={mono} fontWeight="700" fontSize="46" fill={ink}>“ ”</text>
+      {/* a speech bubble on the roof: what people say about her */}
+      <path d={`M${x + 12} ${y} h${w - 24} a12 12 0 0 1 12 12 v40 a12 12 0 0 1 -12 12 h-${w / 2 - 22} l-22 20 v-20 h-${w / 2 - 24} a12 12 0 0 1 -12 -12 v-40 a12 12 0 0 1 12 -12z`} fill={yellow} stroke={ink} strokeWidth="5" strokeLinejoin="round" />
+      {[-26, 0, 26].map((d) => <path key={d} d={`M${x + w / 2 + d} ${y + 44} l-9 -9 a5.5 5.5 0 0 1 9 -6 a5.5 5.5 0 0 1 9 6z`} fill={ink} />)}
+      <rect x={x} y={y + 84} width={w} height={h - 84} fill={white} stroke={ink} strokeWidth="5" />
+      <rect x={x - 6} y={y + 80} width={w + 12} height="14" rx="4" fill={ink} />
+      <rect x={x + 14} y={y + 104} width="22" height="22" rx="3" className="win on" stroke={ink} strokeWidth="3" />
+      <rect x={x + w - 36} y={y + 104} width="22" height="22" rx="3" className="win on" stroke={ink} strokeWidth="3" />
       {door}
     </>
   )
@@ -215,6 +222,7 @@ function Cloud({ x, y, s, delay }) {
 export default function City() {
   const { theme, toggle } = useTheme()
   const night = theme === 'dark'
+  const phone = useTall()
 
   const spot = (id, mode) => {
     const [x, y, w, h] = L[mode].b[id]
@@ -236,6 +244,8 @@ export default function City() {
       ...b,
       to: b.id === 'cv' ? undefined : `/${b.id}`,
       href: b.id === 'cv' ? profile.cv : undefined,
+      // no room above this one on phones, so its button goes on the road
+      tagBottom: phone && b.id === 'recommendations',
       wide: spot(b.id, 'wide'),
       tall: spot(b.id, 'tall'),
     })),

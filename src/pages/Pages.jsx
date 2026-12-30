@@ -189,7 +189,7 @@ export function Education() {
 export function Recommendations() {
   return (
     <>
-      <Head id="recommendations" stage="The post office · LinkedIn" title="Recommendations" lead="What her manager and teammates say about working with her." />
+      <Head id="recommendations" stage="The bubble house · LinkedIn" title="Recommendations" lead="What her manager and teammates say about working with her." />
       <section className="band paper">
         <div className="wrap narrow recs">
           {recommendations.map((r) => (

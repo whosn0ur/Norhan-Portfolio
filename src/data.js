@@ -7,7 +7,7 @@ export const profile = {
   role: 'Aspiring Data Analyst',
   headline: 'Computer Science student · Minor in Data Science & Analytics',
   location: 'Cairo, Egypt',
-  status: 'Intern at VOIS-Legal · open to data analyst roles',
+  status: 'Completed internship at VOIS-Legal · open to data analyst roles',
   summary:
     'Fourth-year Computer Science student at Misr International University with a minor in Data Science & Analytics. I work with Power BI, Excel and SQL to turn raw data into clear answers, and I build Microsoft Copilot agents that make everyday workflows faster.',
   email: 'norhanhazem188@gmail.com',
@@ -21,7 +21,7 @@ export const stats = [
   { value: '15+', label: 'Certificates', detail: 'AWS, IBM, Microsoft, Huawei, Red Hat' },
   { value: '1st', label: 'Place', detail: 'MSP/MIU Software Development Competition' },
   { value: '30', label: 'Films translated', detail: 'Delivered on tight deadlines' },
-  { value: '3', label: 'Languages', detail: 'Arabic, English, German (B2)' },
+  { value: '3', label: 'Languages', detail: 'Arabic, English, German (A2)' },
 ]
 
 export const skillGroups = [
@@ -57,6 +57,26 @@ export const toolkit = ['Power BI', 'Excel', 'SQL', 'Copilot', 'AWS', 'Java', 'C
 
 export const projects = [
   {
+    title: 'Wein? (وين؟)',
+    category: 'Web',
+    badge: 'New',
+    summary: 'Bilingual (English/Arabic) daily place-guessing game: watch the photo zoom out, name the place and collect passport stamps.',
+    impact: 'A new place to guess every day',
+    tags: ['React', 'TypeScript', 'Supabase', 'Vercel'],
+    code: 'https://github.com/whosn0ur/Wein--Game',
+live: 'https://wein-game.vercel.app/',
+  },
+  {
+    title: 'Masar (مسار)',
+    category: 'Web',
+    badge: 'New',
+    summary: 'Mobile-first, bilingual route planner for Cairo bus drivers, with stops on a Leaflet map and the next stop opening in Google Maps.',
+    impact: 'Orders stops to reduce backtracking',
+    tags: ['React', 'Vite', 'Tailwind CSS', 'Leaflet'],
+    code: 'https://github.com/whosn0ur/Masar-Route-System',
+live: 'https://masar-route-system.vercel.app/',
+  },
+  {
     title: 'MIU-Eats',
     category: 'Web',
     badge: '1st place',
@@ -70,8 +90,8 @@ export const projects = [
     category: 'Data & AI',
     badge: 'Internship',
     summary:
-      'Multiple Microsoft Copilot agents that support workplace tasks and streamline information-heavy workflows for the legal team.',
-    impact: 'In use during a six-month internship',
+      'Microsoft Copilot agents for EU funding research and ESG quality checking, plus improvements to a risk analysis agent.',
+    impact: 'Built and tested during a six-month internship',
     tags: ['Microsoft Copilot', 'AI agents', 'Automation'],
   },
   {
@@ -134,13 +154,14 @@ export const projectCategories = ['All', 'Data & AI', 'Web', 'Software']
 
 export const experience = [
   {
-    role: 'Intern',
+    role: 'Work Experience Associate',
     org: 'VOIS-Legal',
-    period: '2026 · 6 months (until Dec 2026)',
-    current: true,
+    period: 'Jul – Dec 2026',
     points: [
-      'Developing Microsoft Copilot agents that support workplace tasks and streamline information-based workflows.',
-      'Hands-on exposure to fraud, privacy and legal-fund matters.',
+      'Developed and tested Microsoft Copilot agents for EU funding research and ESG submission quality checking.',
+      'Researched Scope 2 emissions strategies and Horizon Europe funding opportunities.',
+      'Analysed training completion data and prepared Excel reports.',
+      'Built SharePoint experiences for employee engagement and compliance awareness.',
     ],
   },
   {
@@ -219,7 +240,37 @@ export const certificationGroups = [
 export const languages = [
   { name: 'Arabic', level: 'Native', value: 6 },
   { name: 'English', level: 'Fluent', value: 5 },
-  { name: 'German', level: 'B2', value: 4 },
+  { name: 'German', level: 'A2', value: 2 },
+]
+
+export const recommendations = [
+  {
+    name: 'Dr Elisabeth Crossman',
+    initials: 'EC',
+    title: 'Leading strategic transformation initiatives with a focus on delivery excellence.',
+    relation: 'Managed Norhan directly',
+    date: 'December 21, 2026',
+    text: ['Norhan joined our Legal Transformation team at Vodafone as a Work Experience Associate and made an impact from day one. She embraced the challenges of a fast-paced transformation environment, showed thought leadership beyond her experience by offering new ideas and perspectives, and was a valued asset to the team. I would highly recommend her.'],
+  },
+  {
+    name: 'Matei Stoicescu',
+    initials: 'MS',
+    title: 'EA leader | EX - Vodafone, Genpact, PRO TV, Telekom',
+    relation: 'Worked with Norhan on the same team',
+    date: 'December 2, 2026',
+    text: [
+      'I had the pleasure of working with Norhan during her internship at VOIS and appreciated her curiosity, structured approach and willingness to learn. What particularly stood out to me was her attention to detail, openness to feedback and ability to navigate complex topics and translate research into relevant, actionable insights.',
+      'I enjoyed working with Norhan and look forward to seeing how her career develops. Wishing her every success in her next professional chapter!',
+    ],
+  },
+  {
+    name: 'Sara Adel',
+    initials: 'SA',
+    title: 'Low-Code/No-Code Work Experience Intern @ VOIS | Dual degree Software Engineering student @ Ain Shams University and University of East London',
+    relation: 'Worked with Norhan on the same team',
+    date: 'December 28, 2026',
+    text: ['It was a pleasure working with Norhan during our internship at VOIS. She’s a hardworking, supportive, and collaborative teammate who always brings a positive attitude and willingness to learn. I’m glad I had the opportunity to work alongside her and wish her continued success!'],
+  },
 ]
 
 export const nav = [
@@ -231,12 +282,12 @@ export const nav = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// Every skill listed on her CV, grouped by the CV's own areas (58 in total).
+// Every skill listed on her CV, grouped by the CV's own areas (66 in total).
 // Used for the skills chart.
 export const cvSkillAreas = [
-  { area: 'Project & productivity', items: ['Advanced Excel', 'Power BI', 'Project management', 'Project communications', 'Risk & scope management', 'Scheduling', 'Cost estimation', 'Quality management', 'Stakeholder management', 'Project closure', 'Change management', 'Kickoff meetings', 'Customer support', 'Problem solving', 'Critical thinking', 'Communication', 'Leadership'] },
+  { area: 'Project & productivity', items: ['Advanced Excel', 'Power BI', 'SharePoint', 'Project management', 'Project communications', 'Risk & scope management', 'Scheduling', 'Cost estimation', 'Quality management', 'Stakeholder management', 'Project closure', 'Change management', 'Kickoff meetings', 'Customer support', 'Problem solving', 'Critical thinking', 'Communication', 'Leadership'] },
   { area: 'Cloud & systems', items: ['AWS', 'Cloud computing', 'Cloud security', 'Cloud infrastructure', 'Cloud migration', 'Public & hybrid cloud', 'IaaS', 'PaaS', 'SaaS', 'Linux', 'Red Hat Enterprise Linux', 'Docker', 'Virtualization', 'Remote desktop services'] },
-  { area: 'Data & AI', items: ['Data analysis', 'Data cleansing', 'Data visualization', 'Data science', 'Analytics tools', 'Machine learning', 'Deep learning', 'Neural networks', 'Artificial intelligence', 'Generative AI', 'AI ethics', 'Copilot agent development', 'IBM Watson Knowledge Studio'] },
-  { area: 'Programming', items: ['C++', 'Java', 'SQL', 'Web development', 'Application development', 'Databases', 'Visual Studio', 'Microsoft App Maker'] },
+  { area: 'Data & AI', items: ['Prompt engineering', 'AI testing & grounding', 'Data analysis', 'Data cleansing', 'Data visualization', 'Data science', 'Analytics tools', 'Machine learning', 'Deep learning', 'Neural networks', 'Artificial intelligence', 'Generative AI', 'AI ethics', 'Copilot agent development', 'IBM Watson Knowledge Studio'] },
+  { area: 'Programming', items: ['C++', 'Java', 'SQL', 'Web development', 'Application development', 'Databases', 'Visual Studio', 'Microsoft App Maker', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS', 'Supabase'] },
   { area: 'Networking & IT', items: ['Computer networks', 'Network management', 'Computer hardware', 'Computing services', 'Information technology', 'Security'] },
 ]

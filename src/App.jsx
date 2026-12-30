@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { profile } from './data'
 import { useTheme } from './theme'
 import { sfx, setMuted, useMuted } from './sound'
-import { ShortVersion, Projects, Experience, Skills, Education, About, Contact, Lost } from './pages/Pages'
+import { ShortVersion, Projects, Experience, Skills, Education, About, Contact, Recommendations, Lost } from './pages/Pages'
 import City from './scene/City'
 
 const menu = [
@@ -11,6 +11,7 @@ const menu = [
   { to: '/experience', name: 'Experience' },
   { to: '/skills', name: 'Skills' },
   { to: '/education', name: 'Education' },
+  { to: '/recommendations', name: 'Recommendations' },
   { to: '/about', name: 'About' },
   { to: '/contact', name: 'Contact' },
 ]
@@ -91,6 +92,7 @@ export default function App() {
           <Route path="/experience" element={<Experience />} />
           <Route path="/skills" element={<Skills />} />
           <Route path="/education" element={<Education />} />
+          <Route path="/recommendations" element={<Recommendations />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Lost />} />

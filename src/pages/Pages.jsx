@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { BuildingArt } from '../scene/City'
 import {
   profile, stats, projects, projectCategories, experience, cvSkillAreas,
-  skillGroups, education, certificationGroups, languages,
+  skillGroups, education, certificationGroups, languages, recommendations,
 } from '../data'
 import { useCopy } from '../shared/hooks'
 import { Arrow, Github, Check, Copy, Mail, Linkedin, Download } from '../shared/Icons'
@@ -112,7 +112,7 @@ export function Skills() {
   const sel = cvSkillAreas.find((a) => a.area === area)
   return (
     <>
-      <Head id="skills" stage="The skyscraper · 58 skills" title="Skills" lead={`All ${total} skills from her CV, cleaned and sorted. Click a bar to see what's inside.`} />
+      <Head id="skills" stage="The skyscraper · 66 skills" title="Skills" lead={`All ${total} skills from her CV, cleaned and sorted. Click a bar to see what's inside.`} />
       <section className="band paper">
         <div className="wrap">
           <div className="skills-grid">
@@ -186,6 +186,32 @@ export function Education() {
   )
 }
 
+export function Recommendations() {
+  return (
+    <>
+      <Head id="recommendations" stage="The post office · LinkedIn" title="Recommendations" lead="What her manager and teammates say about working with her." />
+      <section className="band paper">
+        <div className="wrap narrow recs">
+          {recommendations.map((r) => (
+            <figure key={r.name} className="card">
+              <figcaption className="rec-who">
+                <span className="rec-face" aria-hidden="true">{r.initials}</span>
+                <div>
+                  <h3>{r.name}</h3>
+                  <p className="muted">{r.title}</p>
+                  <p className="kicker">{r.relation} · {r.date}</p>
+                </div>
+              </figcaption>
+              <blockquote>{r.text.map((t) => <p key={t}>{t}</p>)}</blockquote>
+            </figure>
+          ))}
+          <a className="pill ink" href={profile.linkedin} {...ext}><Linkedin /> See my LinkedIn</a>
+        </div>
+      </section>
+    </>
+  )
+}
+
 export function About() {
   return (
     <>
@@ -195,7 +221,7 @@ export function About() {
           <div className="prose">
             <p className="big">I like taking messy data, cleaning it, and turning it into something people can actually use.</p>
             <p>I'm a fourth-year Computer Science student at Misr International University with a minor in Data Science &amp; Analytics. My coursework covers data mining, business intelligence, databases and algorithms, and I work mostly with Power BI, Excel and SQL.</p>
-            <p>I'm currently an intern at VOIS-Legal, building Microsoft Copilot agents that streamline information-heavy workflows, with exposure to fraud, privacy and legal-fund matters. I've also won first place at the MSP/MIU software competition, shipped live websites, and translated 30 films on tight deadlines.</p>
+            <p>I recently completed a six-month internship at VOIS-Legal, where I built Microsoft Copilot agents, researched sustainability and EU funding, and created SharePoint experiences. I've also won first place at the MSP/MIU software competition, shipped live websites, and translated 30 films on tight deadlines.</p>
             <p>Outside of tech I'm a board member at MSP and ACPC, I tutor younger students in pseudocode, and I volunteer with a charity supporting orphans.</p>
           </div>
           <aside className="card facts-list">
@@ -203,7 +229,7 @@ export function About() {
               <div><dt>Based in</dt><dd>{profile.location}</dd></div>
               <div><dt>Studying</dt><dd>{education.degree}</dd></div>
               <div><dt>Minor</dt><dd>Data Science &amp; Analytics</dd></div>
-              <div><dt>Currently</dt><dd>Intern, VOIS-Legal</dd></div>
+              <div><dt>Recently</dt><dd>Intern, VOIS-Legal</dd></div>
               <div><dt>Languages</dt><dd>{languages.map((l) => l.name).join(', ')}</dd></div>
             </dl>
             <a className="pill yellow" href={profile.cv} {...ext}><Download /> Download CV</a>

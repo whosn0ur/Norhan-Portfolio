@@ -21,6 +21,7 @@ const L = {
       experience: [1210, 380, 180, 390],
       cv: [1405, 610, 90, 160],
       contact: [1505, 450, 85, 320],
+      recommendations: [0, 0, 190, 220], // page header picture only
     },
     sky: [1330, 80],
     grid: [152, 306, 461, 615],
@@ -50,7 +51,7 @@ const roofTop = (id, tall) => ({ about: 40, education: 10, skills: 84, contact: 
 export const buttons = [
   { id: 'about', name: 'About me', value: 'Cairo' },
   { id: 'education', name: 'Education', value: '15+' },
-  { id: 'skills', name: 'Skills', value: '58' },
+  { id: 'skills', name: 'Skills', value: '66' },
   { id: 'experience', name: 'Experience', value: '4' },
   { id: 'cv', name: 'My CV', value: 'PDF' },
   { id: 'contact', name: 'Contact' },
@@ -105,7 +106,7 @@ export function Building({ id, box: [x, y, w, h], tall }) {
       <rect x={x - 8} y={y - 10} width={w + 16} height="18" rx="4" fill={ink} />
       <Windows x={x} y={y + 30} w={w} h={h - 80} seed={3} />
       <rect x={x + w / 2 - 70} y={y + h - 64} width="140" height="26" rx="6" fill={yellow} stroke={ink} strokeWidth="4" />
-      <text x={x + w / 2} y={y + h - 45} textAnchor="middle" fontFamily={mono} fontWeight="700" fontSize="14" fill={ink}>PROJECTS · 8</text>
+      <text x={x + w / 2} y={y + h - 45} textAnchor="middle" fontFamily={mono} fontWeight="700" fontSize="14" fill={ink}>PROJECTS · 10</text>
       {door}
     </>
   )
@@ -156,6 +157,16 @@ export function Building({ id, box: [x, y, w, h], tall }) {
       <rect x={x + 12} y={y + 18} width={w - 24} height="44" rx="5" fill={white} stroke={ink} strokeWidth="4" />
       <path d={`M${x + 12} ${y + 20} l${(w - 24) / 2} 24 l${(w - 24) / 2} -24`} fill="none" stroke={ink} strokeWidth="4" />
       {h > 200 && <Windows x={x} y={y + 80} w={w} h={h - 136} seed={13} col={34} />}
+      {door}
+    </>
+  )
+  if (id === 'recommendations') return (
+    <>
+      <path d={`M${x - 8} ${y + 50} L${x + w / 2} ${y} L${x + w + 8} ${y + 50}Z`} fill={silver} stroke={ink} strokeWidth="5" strokeLinejoin="round" />
+      <path d={`M${x + w / 2} ${y + 40} l-14 -13 a8 8 0 0 1 14 -8 a8 8 0 0 1 14 8z`} fill={yellow} stroke={ink} strokeWidth="3" />
+      <rect x={x} y={y + 50} width={w} height={h - 50} {...body} />
+      <rect x={x + 24} y={y + 72} width={w - 48} height="66" rx="6" fill={white} stroke={ink} strokeWidth="4" />
+      <text x={x + w / 2} y={y + 120} textAnchor="middle" fontFamily={mono} fontWeight="700" fontSize="46" fill={ink}>“ ”</text>
       {door}
     </>
   )
@@ -218,7 +229,7 @@ export default function City() {
 
   const spots = [
     // the billboard: her intro, and the way into Projects
-    { id: 'projects', name: 'Projects', value: '8', to: '/projects', wide: L.wide.billboard, tall: L.tall.billboard },
+    { id: 'projects', name: 'Projects', value: '10', to: '/projects', wide: L.wide.billboard, tall: L.tall.billboard },
     // the tower under the billboard (with the PROJECTS sign) opens Projects too
     { id: 'tower', name: 'Projects', to: '/projects', noTag: true, wide: L.wide.b.projects, tall: L.tall.b.projects },
     ...buttons.map((b) => ({
